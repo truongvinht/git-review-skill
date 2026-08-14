@@ -33,6 +33,11 @@ and emit one severity-tagged Markdown comment per finding. Re-running the
 skill on the same branch automatically switches to delta re-review (Step 6)
 instead of starting over.
 
+Produces `code-review.md` as a standalone artifact. To publish these
+findings as inline comments on a GitLab Merge Request instead of pasting
+manually, use the separate **gl-review** skill — it reads this skill's
+`code-review.md` output and posts it via the GitLab MCP server.
+
 ## When to Use
 
 - User asks for a "code review", "PR review", "MR review", or to "review
