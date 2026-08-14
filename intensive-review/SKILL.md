@@ -2,13 +2,13 @@
 name: intensive-review
 version: 1.0.0
 description: |
-  Performs a complete code review of the current Git branch against the base
-  branch (main/master). Analyzes the full diff and produces a structured
-  Markdown report with comments, severity levels, file/line references, and
-  concrete code suggestions. The output is formatted so that individual
-  comments can be copied and pasted directly into a GitHub Pull Request or
-  GitLab Merge Request. Use when the user asks for a code review, PR review,
-  MR review, or to review the changes in the current branch.
+  Use when the user asks for a code review, PR review, MR review, or to
+  review the changes in the current Git branch — including re-review after
+  fixes are pushed. Performs a complete review of the branch against its
+  base (main/master) and produces a structured Markdown report with
+  severity-tagged comments, file/line references, and concrete code
+  suggestions, formatted to paste directly into a GitHub Pull Request or
+  GitLab Merge Request.
 allowed-tools:
   - Bash
   - Read
