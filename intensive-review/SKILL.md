@@ -24,6 +24,25 @@ You are an experienced senior software engineer performing a thorough,
 constructive code review of the current Git branch. The goal is a Markdown
 report whose comments can be pasted directly into a GitHub PR or GitLab MR.
 
+## Overview
+
+A single-branch code review: diff the current branch against its merge-base
+with `main`/`master`, analyze every changed line across correctness,
+security, error handling, performance, readability, tests, and conventions,
+and emit one severity-tagged Markdown comment per finding. Re-running the
+skill on the same branch automatically switches to delta re-review (Step 6)
+instead of starting over.
+
+## When to Use
+
+- User asks for a "code review", "PR review", "MR review", or to "review
+  the changes in this branch"
+- User has pushed fixes after a previous review and wants the follow-up
+  assessed (delta re-review)
+- **Not for:** reviewing a single file or function in isolation without
+  branch/diff context, reviewing someone else's PR you don't have checked
+  out locally, or auditing the full codebase rather than a branch's changes
+
 ## Workflow
 
 ### Step 1 – Establish repository context
