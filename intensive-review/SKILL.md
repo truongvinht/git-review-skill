@@ -488,7 +488,7 @@ Note clearly if blockers or 🟣 items remain.>
 - **Reviewing the branch tip against `main`'s tip instead of the merge-base.**
   This pulls in unrelated commits merged into `main` after the branch was
   cut, producing noise findings that aren't part of the actual change. Always
-  compute and use `$BASE=$(git merge-base ...)`.
+  compute and use `BASE=$(git merge-base ...)`.
 - **Judging a hunk from diff context alone.** A one-line diff can look wrong
   in isolation but be correct given surrounding code (e.g. a variable
   validated earlier in the function). Read the full file when in doubt —
