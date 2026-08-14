@@ -1,4 +1,4 @@
-# git-review-skill
+# intensive-review-skill
 
 An AI coding-agent skill that performs a thorough, structured code review of the current Git branch against its base branch and produces a Markdown report ready to paste into a GitHub Pull Request or GitLab Merge Request.
 
