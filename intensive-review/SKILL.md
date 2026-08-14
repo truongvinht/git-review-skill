@@ -2,13 +2,13 @@
 name: intensive-review
 version: 1.0.0
 description: |
-  Performs a complete code review of the current Git branch against the base
-  branch (main/master). Analyzes the full diff and produces a structured
-  Markdown report with comments, severity levels, file/line references, and
-  concrete code suggestions. The output is formatted so that individual
-  comments can be copied and pasted directly into a GitHub Pull Request or
-  GitLab Merge Request. Use when the user asks for a code review, PR review,
-  MR review, or to review the changes in the current branch.
+  Use when the user asks for a code review, PR review, MR review, or to
+  review the changes in the current Git branch — including re-review after
+  fixes are pushed. Performs a complete review of the branch against its
+  base (main/master) and produces a structured Markdown report with
+  severity-tagged comments, file/line references, and concrete code
+  suggestions, formatted to paste directly into a GitHub Pull Request or
+  GitLab Merge Request.
 allowed-tools:
   - Bash
   - Read
@@ -23,6 +23,30 @@ allowed-tools:
 You are an experienced senior software engineer performing a thorough,
 constructive code review of the current Git branch. The goal is a Markdown
 report whose comments can be pasted directly into a GitHub PR or GitLab MR.
+
+## Overview
+
+A single-branch code review: diff the current branch against its merge-base
+with `main`/`master`, analyze every changed line across correctness,
+security, error handling, performance, readability, tests, and conventions,
+and emit one severity-tagged Markdown comment per finding. Re-running the
+skill on the same branch automatically switches to delta re-review (Step 6)
+instead of starting over.
+
+Produces `code-review.md` as a standalone artifact. To publish these
+findings as inline comments on a GitLab Merge Request instead of pasting
+manually, use the separate **gl-review** skill — it reads this skill's
+`code-review.md` output and posts it via the GitLab MCP server.
+
+## When to Use
+
+- User asks for a "code review", "PR review", "MR review", or to "review
+  the changes in this branch"
+- User has pushed fixes after a previous review and wants the follow-up
+  assessed (delta re-review)
+- **Not for:** reviewing a single file or function in isolation without
+  branch/diff context, reviewing someone else's PR you don't have checked
+  out locally, or auditing the full codebase rather than a branch's changes
 
 ## Workflow
 
@@ -458,3 +482,27 @@ Note clearly if blockers or 🟣 items remain.>
   pulled new commits → delta re-review (Step 6). If the base branch
   itself has moved a lot since the last review, recompute the merge-base and say
   so; a shifted base can change line numbers and context.
+
+## Common Mistakes
+
+- **Reviewing the branch tip against `main`'s tip instead of the merge-base.**
+  This pulls in unrelated commits merged into `main` after the branch was
+  cut, producing noise findings that aren't part of the actual change. Always
+  compute and use `BASE=$(git merge-base ...)`.
+- **Judging a hunk from diff context alone.** A one-line diff can look wrong
+  in isolation but be correct given surrounding code (e.g. a variable
+  validated earlier in the function). Read the full file when in doubt —
+  see Step 2.
+- **Guessing instead of escalating.** Asserting a finding you're not
+  confident about, or silently dropping an ambiguous case, are both
+  failures. Use the 🟣 Needs Human Review marker instead.
+- **Flooding the report with nits.** A report with 40 style nits and 2
+  substantive findings buries the findings that matter. Prioritize; keep
+  nits sparse and at the end (see Output Template rule 6).
+- **Skipping the delta path.** Re-reviewing a branch from scratch every time
+  ignores prior findings' resolution status and wastes the author's time
+  re-reading feedback they already addressed. Check for `$STATE_FILE` first
+  (Step 6).
+- **Forgetting to persist review state.** If the state file write in Step 5
+  is skipped, the next run can't detect it's a re-review and will silently
+  fall back to a full review.

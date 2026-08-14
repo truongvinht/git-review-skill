@@ -6,6 +6,35 @@ Git repository unless noted otherwise.
 
 ---
 
+## Baseline (no-skill) behavior
+
+Recorded once, from a fresh subagent given the TC-02 scenario without the
+`intensive-review` skill loaded, to ground why the skill's structure
+(severity levels, Current/Suggested/Why blocks, state-file persistence)
+matters rather than being arbitrary formatting.
+
+**Observed gaps vs. skill-enforced output:**
+- Ad hoc prose headers ("Critical — SQL Injection (blocking)") instead of
+  🔴/🟠/🟡/🔵/🟢/🟣 markers; no way to scan report for blocker count at a
+  glance.
+- Six issues presented as flat bullet prose; only one included code
+  suggestion; no self-contained Current/Suggested/Why pairings for most
+  findings.
+- "Line 6" mentioned informally in prose instead of structured
+  `#### Level — Line N` headings for file/line reference.
+- No state file written; a re-run on the same branch silently redid the
+  full review from scratch instead of performing delta re-review.
+- Judgment calls (e.g., "hardcoded DB path," "no input validation")
+  asserted flat instead of flagged as 🟣 Needs Human Review to mark
+  uncertainty.
+- No structured `**Findings:** 🔴 a · 🟠 b · ...` summary line; reader
+  must parse entire report to know issue count and severity distribution.
+
+This is why TC-01–TC-10 below assert on structure (severity markers,
+Current/Suggested/Why blocks, state file), not just "found the bug."
+
+---
+
 ## Setup helpers
 
 ```bash
